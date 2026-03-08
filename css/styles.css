@@ -1,0 +1,185 @@
+/* 기본 리셋 및 폰트 설정 */
+@import url('./camera.css');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* 스크롤 방지 */
+    background: linear-gradient(135deg, #0d0d2b, #1a1a4e);
+    position: relative;
+    color: white;
+}
+
+/* 캔버스 렌더링 영역: 화면 전체 사용 */
+canvas#particleCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* 배경보단 위, UI보단 아래 */
+    pointer-events: none;
+    /* 클릭 이벤트 등 방해하지 않음 */
+}
+
+/* 맥박(Pulse) 효과를 위한 백그라운드 오버레이 */
+.pulse-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-out;
+}
+
+.pulse-overlay.active {
+    opacity: 1;
+    transition: opacity 0.1s ease-in;
+    /* 켜질 때는 빠르게, 꺼질 때는 서서히 */
+}
+
+/* Glassmorphism 스타일 유틸리티 */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* --- 좌측 하단: 기도 로그 --- */
+.log-container {
+    position: absolute;
+    bottom: 120px;
+    /* 입력창 공간 확보 */
+    left: 30px;
+    z-index: 10;
+    pointer-events: none;
+    /* 클릭 무시 */
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+#logList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.log-item {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(0, 0, 0, 0.3);
+    /* 살짝 어두운 배경으로 가독성 확보 */
+    padding: 8px 12px;
+    border-radius: 8px;
+    animation: slideInFade 0.4s ease-out forwards;
+    transition: all 0.5s ease;
+    word-break: break-word;
+}
+
+/* 로그 애니메이션 키프레임 */
+@keyframes slideInFade {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.log-item.fade-out {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+/* --- 하단 중앙: 입력 폼 --- */
+.input-container {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 20;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-radius: 30px;
+    width: 90%;
+    max-width: 500px;
+    gap: 10px;
+}
+
+#prayerInput {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 1rem;
+    padding: 8px;
+}
+
+#prayerInput::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.pray-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 20px;
+    color: white;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.pray-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.pray-btn:active {
+    transform: scale(0.95);
+}
+
+/* 모바일 대응 (반응형 레이아웃 조정) */
+@media (max-width: 600px) {
+    .log-container {
+        left: 20px;
+        bottom: 100px;
+    }
+
+    .input-wrapper {
+        padding: 8px 12px;
+    }
+
+    #prayerInput {
+        font-size: 0.95rem;
+    }
+}

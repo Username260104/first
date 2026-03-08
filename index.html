@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayer Rain - 기도의 비</title>
+    <!-- Google Fonts: 현대적이고 감성적인 느낌을 위한 Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <!-- MediaPipe Hands CDN 연결 -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- 파티클 이모지를 렌더링할 메인 캔버스 -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- 배경에서 일어나는 pulse 효과를 위한 오버레이 -->
+    <div id="pulseOverlay" class="pulse-overlay"></div>
+
+    <!-- 웹캠 표시 및 로딩 상태 오버레이 (우측 상단) -->
+    <div class="camera-container glass-panel">
+        <video id="webcamVideo" autoplay playsinline></video>
+        <!-- 디버깅을 위한 랜드마크 드로잉 캔버스 -->
+        <canvas id="debugCanvas" class="debug-canvas"></canvas>
+        <div id="cameraStatus" class="camera-status">카메라 로딩 중...</div>
+    </div>
+
+    <!-- 실시간 수치 확인용 디버그 패널 -->
+    <div id="debugPanel" class="debug-panel glass-panel">
+        <div id="debugText">디버그 데이터 대기 중...</div>
+    </div>
+
+    <!-- 좌측 하단: 기도 로그 영역 -->
+    <div id="logContainer" class="log-container">
+        <ul id="logList"></ul>
+    </div>
+
+    <!-- 하단/중앙: 기도 입력 영역 -->
+    <div class="input-container">
+        <div class="input-wrapper glass-panel">
+            <input type="text" id="prayerInput" placeholder="기도를 입력하세요..." autocomplete="off">
+            <button id="prayButton" class="pray-btn">🙏 기도</button>
+        </div>
+    </div>
+
+    <!-- 스크립트 로드 (모듈 활용을 위해 type="module" 지정) -->
+    <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>
